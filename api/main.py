@@ -3,13 +3,13 @@ from __future__ import annotations
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.append(str(ROOT / "src"))
-
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from predict import predict_one
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.append(str(ROOT / "src"))
+
+from predict import predict_one  # noqa: E402
 
 app = FastAPI(title="MLOps Churn Prediction API", version="1.0.0")
 
